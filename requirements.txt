@@ -1,0 +1,19 @@
+# Ouro + RADIO Hub models: pin transformers below 4.56 per project requirement.
+# Ouro-1.4B's remote modeling code was written against 4.55.0 exactly
+# (4.55.4 breaks on ROPE_INIT_FUNCTIONS and check_model_inputs APIs).
+transformers==4.55.0
+
+torch>=2.2
+torchvision>=0.17
+accelerate>=0.33
+safetensors>=0.4
+pillow>=10.0
+einops>=0.7
+pyyaml>=6.0
+huggingface-hub>=0.23
+wandb>=0.16
+tqdm>=4.66
+
+# RADIO (loaded via torch.hub from NVlabs/RADIO) pulls these at import time.
+timm>=1.0.8
+open-clip-torch>=2.24.0

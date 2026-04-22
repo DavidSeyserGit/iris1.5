@@ -1,0 +1,74 @@
+# IRIS-2 projector-only training config.
+# Any CLI flag passed to train.py overrides the value here.
+
+# --- data ---
+# dataset_type:
+#   llava_pretrain : liuhaotian/LLaVA-Pretrain (BLIP 558K) - Stage-1 alignment default
+#   jsonl          : custom {"image","prompt","response"} JSONL file
+dataset_type: llava_pretrain
+
+# LLaVA-Pretrain paths. Download with:
+#   python download_llava_pretrain.py --dest data/llava_pretrain
+# This yields:
+#   data/llava_pretrain/blip_laion_cc_sbu_558k.json
+#   data/llava_pretrain/images/<shard>/<id>.jpg
+llava_annotations: data/llava_pretrain/blip_laion_cc_sbu_558k.json
+image_root:        data/llava_pretrain/images
+llava_check_image_files: false
+
+# Only used when dataset_type == jsonl
+train_jsonl: data/train.jsonl
+
+# --- output ---
+output_dir: runs/iris1.5
+
+# --- model / backbones ---
+# RADIO is loaded via torch.hub (NVlabs/RADIO). Versions:
+#   radio_v2.5-b   (ViT-B, smallest)
+#   radio_v2.5-l   (ViT-L)
+#   radio_v2.5-h   (ViT-H, recommended)
+radio_repo: NVlabs/RADIO
+radio_version: radio_v2.5-h
+ouro_name: ByteDance/Ouro-1.4B
+image_size: 432                 # must be a multiple of the RADIO patch size (16)
+projector_hidden_mult: 1        # H = mult * llm_hidden  (Ouro hidden = 2048)
+projector_num_intermediate: 2  # 1 = one H-wide block (default 2-Linear MLP); raise for a deeper MLP
+dtype: bf16                     # bf16 | fp16 | fp32
+
+# --- tokenization ---
+# Effective seq to the LM per step is: T_visual + max_prompt_len + max_response_len
+# (T_visual ~ (image_size / patch)**2, ~729 at 432 px).
+max_prompt_len: 256
+max_response_len: 1024
+
+# --- optimization ---
+batch_size: 4
+grad_accum: 1
+num_workers: 2
+lr: 1.0e-3
+weight_decay: 0.0
+warmup_steps: 100
+# cosine: smooth 0 → base_lr over warmup (recommended). linear: old straight ramp.
+warmup_type: cosine
+# How long to run. The trainer counts *optimizer* steps (1 micro-batch
+# = grad_accum real batches on the dataloader). One ``epoch`` here == one
+# full pass over the dataloader (``len(dataset) // (batch*grad_accum)`` steps
+# with ``drop_last: true``).
+max_epochs: 1
+# max_steps: 10000            # optional hard cap; ignored if not set
+grad_clip: 1.0
+
+# --- torch.compile ---
+compile: false
+compile_mode: default           # default | reduce-overhead | max-autotune
+
+# --- logging / ckpt ---
+log_every: 100
+save_every: 10000
+
+# Weights & Biases (``pip install wandb`` then ``wandb login``)
+use_wandb: true
+wandb_project: iris-1.5
+# wandb_run_name: my-run
+# wandb_entity: your-team
+# wandb_tags: [llava-alignment, ouro, radio]

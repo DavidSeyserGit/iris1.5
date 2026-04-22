@@ -1,0 +1,111 @@
+_wandb:
+    value:
+        cli_version: 0.26.0
+        e:
+            a5nfyfa4h03fh1y1crq7czqia794o2l4:
+                args:
+                    - --config
+                    - iris-1_5.yaml
+                    - --use_wandb
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 48
+                cpu_count_logical: 96
+                cudaVersion: "12.8"
+                disk:
+                    /:
+                        total: "21474836480"
+                        used: "6014140416"
+                email: david.seyser@hotmail.com
+                executable: /usr/bin/python
+                gpu: NVIDIA A40
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 10752
+                      memoryTotal: "48305799168"
+                      name: NVIDIA A40
+                      uuid: GPU-7947f186-51e8-fa9b-df65-82c621854337
+                host: 557751bac3f8
+                memory:
+                    total: "540644175872"
+                os: Linux-6.8.0-65-generic-x86_64-with-glibc2.35
+                program: /workspace/iris-2/train.py
+                python: CPython 3.11.10
+                root: runs/iris1.5/wandb
+                startedAt: "2026-04-22T08:06:59.985191Z"
+                writerId: a5nfyfa4h03fh1y1crq7czqia794o2l4
+        m: []
+        python_version: 3.11.10
+        t:
+            "1":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 63
+                - 71
+            "2":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 63
+                - 71
+            "3":
+                - 2
+                - 16
+                - 61
+            "4": 3.11.10
+            "5": 0.26.0
+            "6": 4.55.0
+            "12": 0.26.0
+            "13": linux-x86_64
+batch_size:
+    value: 4
+compile:
+    value: false
+compile_mode:
+    value: default
+dataset_len:
+    value: 558128
+dataset_type:
+    value: llava_pretrain
+dtype:
+    value: bf16
+grad_accum:
+    value: 1
+image_size:
+    value: 432
+legacy_steps:
+    value: null
+lr:
+    value: 0.001
+max_epochs:
+    value: 1
+max_prompt_len:
+    value: 256
+max_response_len:
+    value: 1024
+max_steps:
+    value: null
+ouro_name:
+    value: ByteDance/Ouro-1.4B
+output_dir:
+    value: runs/iris1.5
+projector_hidden_mult:
+    value: 1
+projector_num_intermediate:
+    value: 2
+radio_version:
+    value: radio_v2.5-h
+steps_per_epoch:
+    value: 139532
+total_optim_steps:
+    value: 139532
+warmup_steps:
+    value: 100
+warmup_type:
+    value: cosine
+weight_decay:
+    value: 0
